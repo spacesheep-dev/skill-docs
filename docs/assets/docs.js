@@ -629,7 +629,8 @@ const COMMANDS = {
       ctx.io.push({ status: "Stopped: this space holds a page already", stopped: true });
       throw new Error("blank: this space holds a page already, and it's never written over. Nothing changed. For a blank page, start --new in a new folder");
     }
-    const page = fs.readFileSync(STARTER, "utf8").replace("<title>Document</title>", `<title>${esc(title)}</title>`).replace('<main data-ss-id="d-doc">\n', `<main data-ss-id="d-doc">\n<h1>${esc(title)}</h1>\n`);
+    // Replacer functions, so a "$&" or "$'" in the title is text and not a replacement pattern.
+    const page = fs.readFileSync(STARTER, "utf8").replace("<title>Document</title>", () => `<title>${esc(title)}</title>`).replace('<main data-ss-id="d-doc">\n', () => `<main data-ss-id="d-doc">\n<h1>${esc(title)}</h1>\n`);
     ctx.io.push({ html: page });
     ctx.io.save({ parent: r.version, label: "Blank page", files: [{ path: "index.html", content: page }] });
     ctx.log("the blank page is on the space, open in Edit, and saved. Write nothing more on it: tell the person it's ready for them to type on");

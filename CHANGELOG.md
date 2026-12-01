@@ -5,10 +5,10 @@ Each release is a heading with its tag. The release workflow uses the words unde
 ## v1.0.4
 
 - Docs works with no shell (a Shepherd turn, or the spacesheep MCP alone). SKILL.md's first line sends such an agent to references/shepherd.md, which replaces the docs.js steps: the agent writes the page itself from page.html, keeping `<meta name="ss-edit" content="open">` and the `docs-ledger` meta, so the page opens in Edit and typing on it saves to the space.
-- With no shell, Docs makes new pages only: a blank page or a first draft, in one write, on a new space or on one whose page is empty. It never saves over a page that has anything on it; it proposes the change instead, or says an agent with a shell can make it. The ledger stays empty, so docs.js later counts every block on such a page as the person's and never rewrites one without a yes.
-- A blank ask ("a blank doc I can write on", "an empty doc") is Docs too: the page gets its title and nothing else, open in Edit, with no outline. With a shell, `docs.js blank "<title>"` makes the same page, and refuses a space that holds anything.
+- With no shell, Docs makes new pages only: a blank page or a first draft, in one write, on a new space or, in a Shepherd turn, on one whose page is empty. Through the spacesheep MCP it makes a new space with `create_space` and never calls `create_version`, which merges onto a space's newer edits. It never saves over a page that has anything on it; it proposes the change instead, or says an agent with a shell can make it. The ledger stays empty, so docs.js later counts every block on such a page as the person's and never rewrites one without a yes.
+- A blank ask ("a blank doc I can write on", "an empty doc") is Docs too: the page gets its title and nothing else, open in Edit, with no outline. With a shell, `docs.js blank "<title>"` makes the same page, and refuses a space that holds anything. A title with `$&` or `$'` in it is written as typed.
 - The skill's description names a blank document the person writes themselves.
-- The folder's hash is `52b2c9140fb1`.
+- The folder's hash is `51887724c53f`.
 
 ## v1.0.3
 

@@ -53,6 +53,18 @@ module.exports = function ({ test, ROOT }) {
     untouched(page);
   });
 
+  test("docs.js blank writes a title with $ patterns as text: one <title>, one <main>, the title escaped in both", () => {
+    const title = "R$&D $' $` $$ & <b>";
+    const s = fakeSpace(), dir = tmp();
+    assert.strictEqual(go(s, dir, ["start", s.id]).code, 0);
+    assert.strictEqual(go(s, dir, ["blank", title]).code, 0);
+    const page = s.files["index.html"], shown = D.esc(title);
+    assert.strictEqual(page.match(/<title>/g).length, 1, "one <title>");
+    assert.strictEqual(page.match(/<main\b/g).length, 1, "one <main>");
+    assert.ok(page.includes(`<title>${shown}</title>`), "the title, as typed");
+    assert.ok(page.includes(`<main data-ss-id="d-doc">\n<h1>${shown}</h1>\n</main>`), "the heading, as typed, and nothing else in <main>");
+  });
+
   test("a first draft: page.html with the document, its ledger empty, so docs.js counts every block as the person's", () => {
     const doc = examples[1], page = pageWith("Sublet proposal", `<main data-ss-id="d-doc">\n${doc}\n</main>`);
     for (const m of MARKS) assert.ok(page.includes(m));
@@ -76,6 +88,17 @@ module.exports = function ({ test, ROOT }) {
     untouched(pageWith("Packing list", '<main data-ss-id="d-doc">\n<h1>Packing list</h1>\n<p>Socks</p>\n</main>'));
     assert.match(guide, /## New pages only/);
     assert.match(guide, /Never save it again/);
-    assert.match(guide, /`parent`/, "an MCP save onto a space names the version it read");
+  });
+
+  test("the MCP save makes a new space with create_space, using only fields it takes, and never saves onto one", () => {
+    const mcp = /- \*\*Through the MCP:\*\*([\s\S]*?)(?=\n- |\n\n|$)/.exec(guide)[1];
+    assert.match(mcp, /`create_space`/);
+    // create_space's fields, from spacesheep's shared/doors.json: what the bullet passes must be among them.
+    const TAKES = ["title", "emoji", "description", "visibility", "files", "label"];
+    const named = [...mcp.matchAll(/`(\w+)`(?! *:)/g)].map((m) => m[1]).filter((n) => !/^create_|^get_/.test(n));
+    for (const n of named) assert.ok(TAKES.includes(n), `create_space takes ${n}`);
+    // create_version merges onto a space's newer edits: it's named only to forbid it.
+    assert.match(mcp, /Never `create_version`/);
+    for (const n of ["skill", "keep_others", "parent", "live_link"]) assert.ok(!mcp.includes("`" + n + "`"), `no ${n}`);
   });
 };

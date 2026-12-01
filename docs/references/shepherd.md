@@ -12,12 +12,14 @@ docs.js is what keeps the person's words safe while it edits a page. Without it,
 a page once and never save over it. Write only:
 
 - on a new space, or
-- on the space you're on when its page is empty: nothing in its body, such as the app's
-  empty sheet, this skill's page.html with nothing typed on it, or the "working on it" page.
+- in a Shepherd turn, on the space you're on when its page is empty: nothing in its body,
+  such as the app's empty sheet, this skill's page.html with nothing typed on it, or the
+  "working on it" page.
 
-A page with anything on it is the person's, even one word. Don't save it. Propose a change
-in your reply (through the MCP, as a comment on its block with `create_comment`), or say
-an agent with a shell can make it with the Docs skill.
+Through the MCP, write only new spaces. A page with anything on it is the person's, even
+one word, and through the MCP so is any space that exists already. Don't save it. Propose
+a change in your reply (through the MCP, as a comment on its block with `create_comment`),
+or say an agent with a shell can make it with the Docs skill.
 
 ## The page
 
@@ -68,14 +70,11 @@ give is a blank: `<mark class="blank" tabindex="0">[landlord's name]</mark>`.
 
 - **Shepherd, on the dashboard:** `create_space` with the title, 📄 and the page.
 - **Shepherd, on a space whose page is empty:** the whole page as your `@page` block.
-- **Through the MCP:** for a new space, first `create_live_link` (`live_link`) with the
-  title, 📄 and the status "Writing the document", and give its link in your reply at once.
-  Then `create_version` with the space as `space`, `files`
-  `[{"path": "index.html", "content": <the page>}]`, `label` "Document" (or "Blank page"),
-  `skill` "@spacesheep/docs" and `keep_others` true. On a space they have, read it first
-  with `get_file` (`index.html`), and pass the version you read as `parent`, so a change
-  made since is refused rather than saved over. An older connector's `deploy` takes
-  `uuid`, `files` and `version_name` instead.
+- **Through the MCP:** a new space only. `create_space` with the title, 📄, `files`
+  `[{"path": "index.html", "content": <the page>}]` and `label` "Document" (or "Blank
+  page"), then give its link in your reply. Never `create_version`: on a space that exists,
+  it merges your page with what's there, and the person's words with it. On a space they
+  have, propose the change instead, as "New pages only" says.
 
 ## After it's saved
 
