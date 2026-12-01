@@ -28,7 +28,7 @@ module.exports = function ({ test, ROOT }) {
     return close > open ? null : best;
   };
   // The commands every test below must cover: a new command fails this until it is in the walk.
-  const WALKED = ["start", "outline", "write", "blocks", "done", "edit", "comments", "reply", "propose", "apply"];
+  const WALKED = ["start", "blank", "outline", "write", "blocks", "done", "edit", "comments", "reply", "propose", "apply"];
 
   test("every command the tool has is in the person's-block walk", () => {
     assert.deepStrictEqual(Object.keys(D.COMMANDS).sort(), WALKED.slice().sort());
@@ -84,6 +84,7 @@ module.exports = function ({ test, ROOT }) {
       ["blocks", "2"],
       ["start", s.id],
       ["outline", "Another title", "Another heading"],
+      ["blank", "A blank page"],
       ["done"],
     ];
     // The person asks for changes in comments: on their own typed block, on the tool's block, on the whole page.
@@ -112,6 +113,7 @@ module.exports = function ({ test, ROOT }) {
       const code = D.run({ io: s.io, dir, log: (l) => lines.push(String(l)), stdin: () => stdin }, [cmd, ...rest]);
       if (cmd === "edit" && rest[0] !== "d-s0-1") assert.notStrictEqual(code, 0, `edit ${rest[0]}: refused, it's the person's`);
       if (cmd === "apply") assert.notStrictEqual(code, 0, "apply with no yes: refused");
+      if (cmd === "blank") assert.notStrictEqual(code, 0, "blank on a document: refused");
       if (cmd === "propose" && !proposal) { const m = /comment (\w{8})/.exec(lines.join("\n")); proposal = m && s.comments.find((c) => c.id.startsWith(m[1])).id; }
       check(st.slice(0, 2).join(" "));
     }
