@@ -36,6 +36,7 @@ const OUTLINE = path.join(__dirname, "..", "references", "outline.md");
 const BLANK_LIVE_LINK = path.join(__dirname, "blank-live-link.html"), BLANK_LIVE_LINK_NODESC = path.join(__dirname, "blank-live-link-nodesc.html");
 const BLANK_NEW_SPACE = path.join(__dirname, "blank-new-space.html");
 const BLANK_STARTER_1 = path.join(__dirname, "blank-starter-1.0.html");
+const BLANK_STARTER_1_0_3 = path.join(__dirname, "blank-starter-1.0.3.html");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PLACEHOLDER = "Writing…";
 const WORDS_FAR = 600; // words no A4 page of the starter holds
@@ -368,8 +369,8 @@ function newSpaceSlots(html) {
   return titles.length === 1 && /<title>[^<]*<\/title>/.test(html) ? html.replace(/<title>[^<]*<\/title>/, "<title>T</title>") : null;
 }
 let BLANKS = null;
-const blanks = () => BLANKS || (BLANKS = [STARTER, BLANK_LIVE_LINK, BLANK_LIVE_LINK_NODESC, BLANK_NEW_SPACE, BLANK_STARTER_1].map((f) => flat(fs.readFileSync(f, "utf8"))));
-const isStarter = (f) => f === blanks()[0] || f === blanks()[4];
+const blanks = () => BLANKS || (BLANKS = [STARTER, BLANK_LIVE_LINK, BLANK_LIVE_LINK_NODESC, BLANK_NEW_SPACE, BLANK_STARTER_1, BLANK_STARTER_1_0_3].map((f) => flat(fs.readFileSync(f, "utf8"))));
+const isStarter = (f) => f === blanks()[0] || f === blanks()[4] || f === blanks()[5];
 function blank(html) {
   const B = blanks(), h = flat(html), slotted = liveLinkSlots(String(html)), sf = slotted === null ? null : flat(slotted);
   const ns = newSpaceSlots(String(html)), nf = ns === null ? null : flat(ns);

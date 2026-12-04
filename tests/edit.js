@@ -14,6 +14,7 @@ module.exports = function ({ test, ROOT }) {
   const D = require(path.join(ROOT, "docs/assets/docs.js"));
   const starter = fs.readFileSync(path.join(ROOT, "docs/references/page.html"), "utf8");
   const old = fs.readFileSync(path.join(ROOT, "docs/assets/blank-starter-1.0.html"), "utf8");
+  const old103 = fs.readFileSync(path.join(ROOT, "docs/assets/blank-starter-1.0.3.html"), "utf8");
   const META = '<meta name="ss-edit" content="open">';
   const go = (s, dir, args, stdin) => { const lines = []; const code = D.run({ io: s.io, dir, log: (l) => lines.push(String(l)), stdin: () => stdin }, args); return { code, out: lines.join("\n") }; };
   const ok = (s, dir, args, stdin) => { const r = go(s, dir, args, stdin); assert.strictEqual(r.code, 0, `${args.join(" ")}: ${r.out}`); return r; };
@@ -38,9 +39,10 @@ module.exports = function ({ test, ROOT }) {
     return { s, dir };
   };
 
-  test("the starter opens in Edit: one meta, in its head, right after the ledger; the old starter is the same page without it", () => {
+  test("the starter opens in Edit: one meta, in its head, right after the ledger; the 1.0.3 starter is the 1.0 starter with it", () => {
     once(starter, "starter");
-    assert.strictEqual(starter.replace(META + "\n", ""), old, "nothing else changed in the starter");
+    once(old103, "1.0.3 starter");
+    assert.strictEqual(old103.replace(META + "\n", ""), old, "1.0.3 starter differs from 1.0 only by ss-edit");
   });
 
   test("a new document carries it through the whole run, once", () => {
@@ -133,28 +135,32 @@ module.exports = function ({ test, ROOT }) {
     assert.strictEqual(count(s.files["index.html"], "ss-edit"), 0);
   });
 
-  test("the old starter is still blank: outline writes on it, and the page opens in Edit after", () => {
-    const s = fakeSpace({ "index.html": old }), dir = tmp();
-    assert.doesNotMatch(ok(s, dir, ["start", s.id]).out, /blank but for/);
-    ok(s, dir, ["outline", "Plan", "A", "B"]);
-    once(s.files["index.html"], "outline on the old starter");
+  test("the old starters are still blank: outline writes on them, and the page opens in Edit after", () => {
+    for (const [label, base] of [["1.0", old], ["1.0.3", old103]]) {
+      const s = fakeSpace({ "index.html": base }), dir = tmp();
+      assert.doesNotMatch(ok(s, dir, ["start", s.id]).out, /blank but for/, label);
+      ok(s, dir, ["outline", "Plan", "A", "B"]);
+      once(s.files["index.html"], `outline on ${label} starter`);
+    }
   });
 
-  test("the old starter with a typed line: the line stays as typed, first, and the outline's save adds the meta", () => {
+  test("the old starters with a typed line: the line stays as typed, first, and the outline's save keeps or adds the meta", () => {
     const line = "<p>Hello from an old blank Docs page</p>";
-    const s = fakeSpace({ "index.html": old.replace('<main data-ss-id="d-doc">\n', `<main data-ss-id="d-doc">\n${line}\n`) }), dir = tmp();
-    assert.match(ok(s, dir, ["start", s.id]).out, /blank but for a line the person typed[\s\S]*"Hello from an old blank Docs page"/);
-    ok(s, dir, ["outline", "--their-title", "A", "B"]);
-    const h = s.files["index.html"];
-    once(h, "typed outline");
-    assert.strictEqual(count(h, line), 1);
-    assert.ok(h.indexOf(line) < h.indexOf('<section data-ss-id="d-s0"'));
-    assert.ok(!s.saves[0].files, "exact changes, not a whole page over their line");
-    for (const r of s.saves[0].replacements) assert.strictEqual(count(r.old_string, line), count(r.new_string, line));
+    for (const base of [old, old103]) {
+      const s = fakeSpace({ "index.html": base.replace('<main data-ss-id="d-doc">\n', `<main data-ss-id="d-doc">\n${line}\n`) }), dir = tmp();
+      assert.match(ok(s, dir, ["start", s.id]).out, /blank but for a line the person typed[\s\S]*"Hello from an old blank Docs page"/);
+      ok(s, dir, ["outline", "--their-title", "A", "B"]);
+      const h = s.files["index.html"];
+      once(h, "typed outline");
+      assert.strictEqual(count(h, line), 1);
+      assert.ok(h.indexOf(line) < h.indexOf('<section data-ss-id="d-s0"'));
+      assert.ok(!s.saves[0].files, "exact changes, not a whole page over their line");
+      for (const r of s.saves[0].replacements) assert.strictEqual(count(r.old_string, line), count(r.new_string, line));
+    }
   });
 
-  test("either starter with anything but typed lines is the person's: refused, nothing saved", () => {
-    for (const base of [starter, old]) {
+  test("any starter with anything but typed lines is the person's: refused, nothing saved", () => {
+    for (const base of [starter, old, old103]) {
       const s = fakeSpace({ "index.html": base.replace("</main>", '<img src="x.png"></main>') }), dir = tmp();
       assert.notStrictEqual(go(s, dir, ["start", s.id]).code, 0);
       assert.strictEqual(s.saves.length, 0);

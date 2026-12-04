@@ -11,10 +11,15 @@ for the next part), or through the MCP with `get_skill` (`skill` `@spacesheep/do
 docs.js is what keeps the person's words safe while it edits a page. Without it, you write
 a page once and never save over it. Write only:
 
-- on a new space, or
+- on a new space,
 - in a Shepherd turn, on the space you're on when its page is empty: nothing in its body,
   such as the app's empty sheet, this skill's page.html with nothing typed on it, or the
-  "working on it" page.
+  "working on it" page, or
+- in a Shepherd turn, when the person started a rough draft on the app's blank sheet (no
+  `docs-ledger` yet) and explicitly asks you to flesh out, expand or format that draft:
+  write the whole document with `@page` from `references/page.html`, keeping every point
+  and sentence they wrote intact inside `<main data-ss-id="d-doc">`. Never patch minimal
+  `@css` onto a bare starter sheet.
 
 Through the MCP, write only new spaces. A page with anything on it is the person's, even
 one word, and through the MCP so is any space that exists already. Don't save it. Propose
@@ -23,9 +28,10 @@ or say an agent with a shell can make it with the Docs skill.
 
 ## The page
 
-Read references/page.html and copy it whole, from `<!doctype html>` to `</html>`. Change
-only the `<title>` and what goes inside `<main data-ss-id="d-doc">`. Keep its two marks
-exactly as they are:
+Read references/page.html and copy it whole, from `<!doctype html>` to `</html>`, keeping
+its entire `<head>` and `<style>` verbatim so every Docs page shares the same polished
+look. Change only the `<title>` and what goes inside `<main data-ss-id="d-doc">`. Keep its
+two marks exactly as they are:
 
 - `<meta name="ss-edit" content="open">`: the page opens in Edit, so the person can type
   on it at once, and their typing saves to the space.
@@ -69,7 +75,7 @@ give is a blank: `<mark class="blank" tabindex="0">[landlord's name]</mark>`.
 ## Saving it
 
 - **Shepherd, on the dashboard:** `create_space` with the title, 📄 and the page.
-- **Shepherd, on a space whose page is empty:** the whole page as your `@page` block.
+- **Shepherd, on an empty space (or fleshing out a draft the person started on a blank sheet):** the whole page as your `@page` block.
 - **Through the MCP:** a new space only. `create_space` with the title, 📄, `files`
   `[{"path": "index.html", "content": <the page>}]` and `label` "Document" (or "Blank
   page"), then give its link in your reply. Never `create_version`: on a space that exists,

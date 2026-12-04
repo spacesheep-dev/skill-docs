@@ -139,7 +139,7 @@ module.exports = function ({ test, ROOT }) {
       inMain("<p>Mine.</p>\nA loose word"),
       inMain("<p>Mine.</p>").replace("</main>", "</main>\n<p>After main.</p>"),
       inMain("<p>Mine.</p>").replace("</head>", "<script>draw()</script>\n</head>"),
-      inMain("<p>Mine.</p>").replace("--paper: #fdfcfa", "--paper: #000000"),
+      inMain("<p>Mine.</p>").replace(/--paper:\s*#[0-9a-f]+/i, "--paper: #000000"),
       inMain("<p>Mine.</p>").replace("<title>Document</title>", "<title>Mine</title>"),
       inMain("<p>Mine.</p>").replace('<main data-ss-id="d-doc">', '<main data-ss-id="d-doc" class="mine">'),
     ];

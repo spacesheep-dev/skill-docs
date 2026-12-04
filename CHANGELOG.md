@@ -2,6 +2,13 @@
 
 Each release is a heading with its tag. The release workflow uses the words under it as the release's notes.
 
+## v1.0.5
+
+- Upgraded `references/page.html` to a consistent, polished document layout: a crisp paper sheet over a subtle tinted canvas on desktop (full-bleed on mobile), modern sans-serif typography and clear heading/section hierarchy, styled callout blockquotes, refined lists/links/code/tables, dark mode, and clean A4 print output.
+- Kept the v1.0.3–v1.0.4 starter (`assets/blank-starter-1.0.3.html`) recognized as blank in `docs.js` so existing blank or typed starter spaces keep working.
+- Updated `references/shepherd.md` so when a person starts a rough draft on a blank sheet and explicitly asks Shepherd to flesh it out or format it, Shepherd writes the full `references/page.html` via `@page` (preserving their drafted points) instead of patching minimal CSS onto a bare starter sheet.
+- The folder's hash is `caaac3b546c8`.
+
 ## v1.0.4
 
 - Docs works with no shell (a Shepherd turn, or the spacesheep MCP alone). SKILL.md's first line sends such an agent to references/shepherd.md, which replaces the docs.js steps: the agent writes the page itself from page.html, keeping `<meta name="ss-edit" content="open">` and the `docs-ledger` meta, so the page opens in Edit and typing on it saves to the space.
