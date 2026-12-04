@@ -2,6 +2,12 @@
 
 Each release is a heading with its tag. The release workflow uses the words under it as the release's notes.
 
+## v1.0.6
+
+- Embedded `references/page.html` verbatim inside `references/shepherd.md` so no-shell agents (Shepherd / MCP) get the exact document stylesheet in one fewer tool hop instead of skipping `references/page.html` and improvising their own CSS.
+- Clarified in `references/shepherd.md` not to add spaces between `<mark class="blank">` and adjacent punctuation or parentheses, and added a test keeping the embedded template byte-for-byte identical to `references/page.html`.
+- The folder's hash is `f06fafa9725a`.
+
 ## v1.0.5
 
 - Upgraded `references/page.html` to a consistent, polished document layout: a crisp paper sheet over a subtle tinted canvas on desktop (full-bleed on mobile), modern sans-serif typography and clear heading/section hierarchy, styled callout blockquotes, refined lists/links/code/tables, dark mode, and clean A4 print output.

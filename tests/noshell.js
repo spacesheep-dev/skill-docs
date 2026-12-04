@@ -39,6 +39,12 @@ module.exports = function ({ test, ROOT }) {
     assert.strictEqual(examples.length, 2, "the blank page's main, then the document's");
   });
 
+  test("shepherd.md embeds references/page.html verbatim so no-shell agents never skip reading it", () => {
+    const m = /```html\n([\s\S]*?)\n```/.exec(guide);
+    assert.ok(m, "shepherd.md carries a fenced html template");
+    assert.strictEqual(m[1] + "\n", starter, "embedded template matches references/page.html byte-for-byte");
+  });
+
   test("a blank ask: the page is page.html with the title and nothing else, as docs.js blank makes it, and the person's", () => {
     const [main] = examples, title = /<h1>([^<]+)<\/h1>/.exec(main)[1];
     const page = pageWith(title, main);
