@@ -2,6 +2,11 @@
 
 Each release is a heading with its tag. The release workflow uses the words under it as the release's notes.
 
+## v1.0.7
+
+- The skill's page shows its explainer: spacesheep.yaml names the space, `space: "@james/docs-skill"`. It shows a real proposal filling in section by section, what happens to a line someone changed, and the same request without the skill. Nothing in the skill's words or scripts changes.
+- The folder's hash is `ad291d0f17f1`.
+
 ## v1.0.6
 
 - Embedded `references/page.html` verbatim inside `references/shepherd.md` so no-shell agents (Shepherd / MCP) get the exact document stylesheet in one fewer tool hop instead of skipping `references/page.html` and improvising their own CSS.
